@@ -6,9 +6,9 @@
 [![AI Agents](https://img.shields.io/badge/AI%20Agents-AGENTS.md-0f766e)](AGENTS.md)
 
 A short behavioral spec for AI coding agents. One small core helps
-Claude Code, Codex, Cursor, and other coding agents behave like careful senior
-engineers: understand first, change less, verify, and ask before irreversible
-actions.
+Claude Code, Codex, Cursor (now Grok Build), and other coding agents behave
+like careful senior engineers: understand first, change less, verify, and ask
+before irreversible actions.
 
 ## Tested Against No Rules File
 
@@ -171,6 +171,11 @@ cp -i .cursor/rules/coding-agent-guidelines.mdc /path/to/your-project/.cursor/ru
 
 The rule uses `alwaysApply: true`, so Cursor includes it for every Agent Chat
 request in that project.
+
+Cursor was renamed Grok Build on 30 November 2026. On 10 December 2026, the
+Grok Build docs said its desktop app (the Agents Window) still reads
+`.cursor/rules/*.mdc` files, but its Terminal UI (`grok`) does not load
+`.mdc` files. In the Terminal UI, use [AGENTS.md](AGENTS.md) instead.
 
 ### Other Agents
 
