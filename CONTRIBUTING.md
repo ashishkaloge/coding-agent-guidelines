@@ -60,7 +60,7 @@ node scripts/validate.mjs
 python3 -I -B evals/test_run_ab.py
 python3 -I -B scripts/validate_trim_instructions.py
 python3 -I -B -m unittest discover -s tests -v
-git diff --check
+git diff --check HEAD
 ```
 
 Ruby must be available on `PATH` for the YAML checks.

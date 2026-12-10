@@ -1,7 +1,7 @@
 # Design
 
-The installable skill is **trim-instructions**. It was first published in
-Awesome Agent Instructions and moved here with its
+The installable skill is **trim-instructions**. It was first published in the
+Awesome Agent Instructions repository and moved here with its
 [instruction guide](../instruction-guide.md), which combines a curated
 reference with a practical audit workflow, so someone can use it without
 installing anything.

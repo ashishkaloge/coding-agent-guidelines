@@ -73,9 +73,7 @@ Run `node scripts/validate.mjs` to validate metadata, confirm that the three
 
 ## Release checklist
 
-1. Run `node scripts/validate.mjs`,
-   `python3 -I -B scripts/validate_trim_instructions.py`, and
-   `python3 -I -B -m unittest discover -s tests -v`.
+1. Run the [local checks](../CONTRIBUTING.md#local-checks).
 2. Verify README install commands.
 3. Confirm repository URLs point to the public GitHub repo.
 4. Run Claude plugin validation where available.

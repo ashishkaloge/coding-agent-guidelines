@@ -4,7 +4,8 @@ Source: https://github.com/ashishkaloge/coding-agent-guidelines
 Checked: 2026-10-03. Local public-source revision: 115970688831472c8dbef9a9d6275a7e2c572b1b; working tree clean on main. This is an audit of public product source, not personal runtime guidance.
 No source file was edited and no replacement policy is proposed without owner review.
 Line numbers refer to [that revision](https://github.com/ashishkaloge/coding-agent-guidelines/tree/115970688831472c8dbef9a9d6275a7e2c572b1b).
-The files have changed since, so these findings describe that revision, not the current files.
+The rules were rewritten after this audit; for example, every copy now says to stop after the same failure twice.
+Check the current files before acting on a finding.
 
 ## Selected-file measurement
 
