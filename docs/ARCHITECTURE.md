@@ -41,6 +41,19 @@ coding-agent-guidelines/
 The root marketplace catalog points Claude Code to the plugin directory. The
 plugin manifest points Claude Code to the skill directory inside the plugin.
 
+## Separate skill
+
+`skills/trim-instructions/` is a separate skill that audits instruction files
+and proposes a diff before any edit. It carries its own `LICENSE`, references,
+and measurement helper, so it installs by copying the whole directory. Its
+guide is `docs/instruction-guide.md`; `scripts/validate_trim_instructions.py`
+and `tests/` check it.
+
+It is not part of the Claude Code plugin. The marketplace entry points at
+`./plugins/coding-agent-guidelines`, and the plugin manifest's `./skills/`
+path is relative to that plugin directory, so the plugin does not load the
+root `skills/` folder.
+
 ## Why duplicate files?
 
 The duplication is deliberate because every tool expects a different path:
@@ -60,7 +73,9 @@ Run `node scripts/validate.mjs` to validate metadata, confirm that the three
 
 ## Release checklist
 
-1. Run `node scripts/validate.mjs`.
+1. Run `node scripts/validate.mjs`,
+   `python3 -I -B scripts/validate_trim_instructions.py`, and
+   `python3 -I -B -m unittest discover -s tests -v`.
 2. Verify README install commands.
 3. Confirm repository URLs point to the public GitHub repo.
 4. Run Claude plugin validation where available.

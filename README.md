@@ -97,6 +97,12 @@ real projects.
 | [docs/CLAUDE_CODE_NOTES.md](docs/CLAUDE_CODE_NOTES.md) | Reference notes on context, sub-agents, memory, plan mode, MCP, skills, and models |
 | [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) | Claude Code marketplace catalog |
 | [plugins/coding-agent-guidelines](plugins/coding-agent-guidelines) | Installable Claude Code plugin package |
+| [skills/trim-instructions](skills/trim-instructions) | Separate skill that audits instruction files and proposes a diff |
+| [docs/instruction-guide.md](docs/instruction-guide.md) | Guide to leaner instruction files, with trim-instructions install steps |
+| [docs/trim-instructions](docs/trim-instructions) | Design, evidence, a public audit, and a behavioral smoke check for the skill |
+| [examples/trim-instructions](examples/trim-instructions) | Synthetic before/after example with stored measurements |
+| [scripts/validate_trim_instructions.py](scripts/validate_trim_instructions.py) | Checks the skill's metadata, license, links, and example |
+| [tests](tests) | Unit tests for the skill's measurement helper |
 | [.github](.github) | Issue and pull-request templates for public contributions |
 | [docs](docs) | Installation, architecture, adoption, and roadmap notes |
 
@@ -184,6 +190,21 @@ whatever persistent instruction mechanism your tool supports.
 A task is done only when the check ran, the diff contains only the requested
 change, and assumptions and risks are listed.
 
+## Trim Existing Instruction Files
+
+[trim-instructions](skills/trim-instructions/SKILL.md) is a separate skill for
+reviewing the `AGENTS.md`, `CLAUDE.md`, Cursor rules, and other instruction
+files you already have. It tells your agent to propose a sourced report and
+diff first, keep approval, security, and other constraints word for word, and
+ask for approval before any edit. An offline helper measures the selected files.
+
+To try it, open your agent in a checkout of this repository and ask it to read
+`skills/trim-instructions/SKILL.md` and audit your repository without applying
+changes. The Claude Code plugin does not include it. The
+[instruction guide](docs/instruction-guide.md) has install steps and patterns;
+see the [synthetic example](examples/trim-instructions/report.md) and the
+[evidence record](docs/trim-instructions/evidence.md) for what has been tested.
+
 ## Repository Layout
 
 ```text
@@ -199,11 +220,21 @@ coding-agent-guidelines/
 ├── .claude-plugin/marketplace.json
 ├── .github/
 ├── scripts/validate.mjs
+├── scripts/validate_trim_instructions.py
 ├── evals/
+├── tests/test_measure.py
 ├── plugins/coding-agent-guidelines/
 │   ├── .claude-plugin/plugin.json
 │   └── skills/coding-agent-guidelines/SKILL.md
+├── skills/trim-instructions/
+│   ├── SKILL.md
+│   ├── LICENSE
+│   ├── references/
+│   └── scripts/measure.py
+├── examples/trim-instructions/
 └── docs/
+    ├── instruction-guide.md
+    └── trim-instructions/
 ```
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for why the files are duplicated
@@ -235,9 +266,10 @@ for another coding tool.
 
 ## Security
 
-This repo contains instructions and development validation, not application
-runtime code. Still, if you find a supply-chain, plugin packaging, or
-malicious-instruction issue, see [SECURITY.md](SECURITY.md).
+This repo contains instructions, development validation, and the offline
+measurement helper that ships with the trim-instructions skill. If you find a
+supply-chain, plugin packaging, helper, or malicious-instruction issue, see
+[SECURITY.md](SECURITY.md).
 
 ## Related Public Projects
 
@@ -247,9 +279,6 @@ malicious-instruction issue, see [SECURITY.md](SECURITY.md).
 - [Agent Policy Map](https://github.com/ashishkaloge/agent-policy-map):
   compares documented instruction discovery for the same file across Codex,
   Claude Code, Cursor, and GitHub Copilot
-- [Awesome Agent Instructions](https://github.com/ashishkaloge/awesome-agent-instructions):
-  patterns and a skill for reviewing and simplifying coding-agent instructions
-  while preserving project constraints
 - [Production Launch Prompts](https://github.com/ashishkaloge/production-launch-prompts):
   prompts and scorecards for checking whether software is ready to ship
 - [Awesome Agentic Engineering](https://github.com/ashishkaloge/awesome-agentic-engineering):
