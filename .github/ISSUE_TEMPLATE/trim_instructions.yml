@@ -1,0 +1,22 @@
+name: trim-instructions report
+description: Report a problem with the trim-instructions skill, guide, or measurement helper.
+title: "[trim-instructions]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Redact private paths, names, and instructions first. Report a way around the helper's file checks privately, as SECURITY.md says.
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran
+      description: The prompt or command, with private details redacted.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true
