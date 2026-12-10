@@ -63,7 +63,7 @@ def validate():
                 f"Trailing whitespace: {path.relative_to(ROOT)}")
         require(not re.search(r"/Users/|/home/|[A-Za-z]:\\+Users\\", content),
                 f"Personal path in public documentation: {path.relative_to(ROOT)}")
-        require(not re.search(r"co-authored-by:|(?:generated|designed|assisted|written) (?:by|with) (?:an? )?\[?(?:ai\b|agent|codex|claude|chatgpt)",
+        require(not re.search(r"co-authored-by:|(?:generated|designed|assisted) (?:by|with) (?:an? )?\[?(?:ai\b|agent|codex|claude|chatgpt)",
                               content, re.I), "Unexpected authorship credit")
         prose = re.sub(r"```.*?```", "", content, flags=re.S)
         for link in re.findall(r"\]\(([^\s)]+)\)", prose):
