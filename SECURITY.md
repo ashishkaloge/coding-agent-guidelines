@@ -1,7 +1,9 @@
 # Security Policy
 
-This repository contains behavioral instructions and plugin metadata. It does
-not contain runtime code, secrets, or production infrastructure.
+This repository contains behavioral instructions, plugin metadata, and the
+trim-instructions skill with its offline measurement helper
+(`skills/trim-instructions/scripts/measure.py`). It does not contain secrets
+or production infrastructure.
 
 ## Supported versions
 
@@ -15,6 +17,8 @@ Please do not open a public issue for:
 - plugin packaging that could install unexpected files
 - marketplace metadata that points to the wrong source
 - hidden executable behavior added to the repo
+- a way to make the measurement helper read outside its root, follow
+  symlinks, or print file content
 
 Email the maintainer or open a private advisory if GitHub enables advisories for
 this repository.

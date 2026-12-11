@@ -10,6 +10,7 @@ const yamlFiles = [
   ".github/ISSUE_TEMPLATE/config.yml",
   ".github/ISSUE_TEMPLATE/failure_mode.yml",
   ".github/ISSUE_TEMPLATE/tool_compatibility.yml",
+  ".github/ISSUE_TEMPLATE/trim_instructions.yml",
   ".github/workflows/validate.yml",
 ];
 

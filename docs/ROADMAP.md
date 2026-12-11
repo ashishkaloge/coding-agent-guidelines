@@ -28,6 +28,9 @@
   See [evals](../evals/README.md).
 - Ask before removing exported or public APIs. The evals showed v1.2
   removing a public library method as dead code.
+- Added trim-instructions, a separate skill that audits instruction files and
+  proposes a diff before any edit. It moved here from Awesome Agent
+  Instructions and is not part of the Claude Code plugin.
 
 ## Next
 
