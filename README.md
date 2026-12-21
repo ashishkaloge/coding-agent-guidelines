@@ -104,15 +104,15 @@ real projects.
 | [EXAMPLES.md](EXAMPLES.md) | Before/after failure modes in Python and TypeScript |
 | [docs/CLAUDE_CODE_NOTES.md](docs/CLAUDE_CODE_NOTES.md) | Reference notes on context, sub-agents, memory, plan mode, MCP, skills, and models |
 | [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) | Claude Code marketplace catalog |
-| [plugins/coding-agent-guidelines](plugins/coding-agent-guidelines) | Installable Claude Code plugin package |
-| [skills/trim-instructions](skills/trim-instructions) | Separate skill that audits instruction files and proposes a diff |
+| [plugins/coding-agent-guidelines/.claude-plugin/plugin.json](plugins/coding-agent-guidelines/.claude-plugin/plugin.json) | Manifest for the Claude Code plugin |
+| [skills/trim-instructions/SKILL.md](skills/trim-instructions/SKILL.md) | Separate skill that audits instruction files and proposes a diff |
 | [docs/instruction-guide.md](docs/instruction-guide.md) | Guide to leaner instruction files, with trim-instructions install steps |
-| [docs/trim-instructions](docs/trim-instructions) | Design, evidence, a public audit, and a behavioral smoke check for the skill |
-| [examples/trim-instructions](examples/trim-instructions) | Synthetic before/after example with stored measurements |
+| [Trim Instructions evidence](docs/trim-instructions/evidence.md) | Verification record, public audit and behavioral smoke check for the [skill design](docs/trim-instructions/design.md) |
+| [examples/trim-instructions/report.md](examples/trim-instructions/report.md) | Synthetic before/after example with stored measurements |
 | [scripts/validate_trim_instructions.py](scripts/validate_trim_instructions.py) | Checks the skill's metadata, license, links, and example |
-| [tests](tests) | Unit tests for the skill's measurement helper |
-| [.github](.github) | Issue and pull-request templates for public contributions |
-| [docs](docs) | Installation, architecture, adoption, and roadmap notes |
+| [tests/test_measure.py](tests/test_measure.py) | Unit tests for the skill's measurement helper |
+| [Contribution guide](CONTRIBUTING.md) | How to report issues and propose changes |
+| [Installation](docs/INSTALLATION.md) | [Architecture](docs/ARCHITECTURE.md), [adoption](docs/ADOPTION_GUIDE.md) and [roadmap](docs/ROADMAP.md) |
 
 ## Install Options
 
