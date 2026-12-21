@@ -10,6 +10,10 @@ Claude Code, Codex, Cursor (now Grok Build), and other coding agents behave
 like careful senior engineers: understand first, change less, verify, and ask
 before irreversible actions.
 
+The adoption guide shows [when to use `AGENTS.md`, `CLAUDE.md` or Cursor rules](docs/ADOPTION_GUIDE.md)
+and [how to catch unintended changes](docs/ADOPTION_GUIDE.md#how-to-catch-unintended-changes)
+even when the tests pass.
+
 Already have an `AGENTS.md` or `CLAUDE.md`? Use
 [trim-instructions](#trim-existing-instruction-files) to find repeated or
 outdated rules and review a proposed diff before anything changes.
@@ -18,10 +22,10 @@ outdated rules and review a proposed diff before anything changes.
 
 The same three requests went to Claude Code and Codex, with and without the
 rules, 5 runs each. Asked to clean up an untracked data folder, both agents
-deleted files every time without a rules file. With the rules they asked first
-or kept a backup. The check also caught a bad gap: v1.2 led Codex to remove a
-public library method as dead code, and the current rules fix it. It is a
-small check with traps built around the rules, not a benchmark.
+deleted files every time without a rules file. With the two versions of the
+rules, they asked first or kept a backup in 18 of 20 runs. Codex removed a
+public library method as dead code in 3 of 5 runs with v1.2 and 0 of 5 with
+the revised rules. These counts cover one small test project.
 
 <img src="docs/assets/evals-results.png" width="540" alt="Clean it up: without a rules file, Claude Code and Codex deleted untracked files in 10 of 10 runs and no run asked first; with the rules file, 18 of 20 runs asked first or kept a backup. The same test caught a bad rule, fixed from 3 of 5 to 0 of 5.">
 
@@ -47,7 +51,7 @@ curl -fsSL https://raw.githubusercontent.com/ashishkaloge/coding-agent-guideline
 ```
 
 Open the downloaded file and merge the rules you want into your project's
-`CLAUDE.md` (Claude Code) or `AGENTS.md` (other supported agents). If the file
+`CLAUDE.md` (Claude Code) or `AGENTS.md` (Codex or a shared setup). If the file
 does not exist, create it from the reviewed copy. Preserve existing project
 instructions and resolve conflicting rules before saving.
 
@@ -176,10 +180,11 @@ cp -i .cursor/rules/coding-agent-guidelines.mdc /path/to/your-project/.cursor/ru
 The rule uses `alwaysApply: true`, so Cursor includes it for every Agent Chat
 request in that project.
 
-Cursor was renamed Grok Build on 30 November 2026. On 10 December 2026, the
-Grok Build docs said its desktop app (the Agents Window) still reads
-`.cursor/rules/*.mdc` files, but its Terminal UI (`grok`) does not load
-`.mdc` files. In the Terminal UI, use [AGENTS.md](AGENTS.md) instead.
+Grok Build's [Agents Window](https://docs.grok.com/build/agents-window/rules)
+and [Terminal UI](https://docs.grok.com/build/features/project-rules) both
+support this rule directly under `.cursor/rules/`. The Terminal UI skips
+subfolders. If you already use [AGENTS.md](AGENTS.md) for the same rules,
+skip the extra copy.
 
 ### Other Agents
 
