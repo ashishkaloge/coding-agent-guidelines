@@ -1,8 +1,7 @@
 # Verification record
 
-Checked October 3, 2026. This record separates what was exercised from what
-remains unverified. No separately billed provider API, paid evaluation service, or public
-instruction corpus was used.
+Checked October 3, 2026 unless dated below. No separately billed provider
+API, paid evaluation service, or public instruction corpus was used.
 
 | Layer | Evidence | Limit |
 | --- | --- | --- |
@@ -16,6 +15,18 @@ instruction corpus was used.
 | Native Claude Code invocation | Not verified | No Claude Code invocation receipt |
 | Comparative task evaluation | Not run | No pass-rate, latency, cost, or quality improvement claim |
 | Broad corpus study | Not run | No prevalence, median savings, or ecosystem-wide claim |
+
+## Direct installation check
+
+On December 21, 2026, the [skills CLI](https://github.com/vercel-labs/skills)
+1.12.1 listed only the core skill in a default scan of a local checkout.
+In an empty temporary project, the [folder URL](../instruction-guide.md#install-in-your-project)
+with `-a codex -a claude-code --yes` installed only `trim-instructions` from
+[the public GitHub revision](https://github.com/ashishkaloge/coding-agent-guidelines/tree/5c59a83f9db910c34393ed207467e5642e51bc69/skills/trim-instructions).
+All six files matched the source through both agent paths. The installed
+helper reproduced the [before example](../../examples/trim-instructions/measurements.json).
+Telemetry was disabled. This checked the package and helper only. It did
+not exercise either agent or confirm a skills.sh directory listing.
 
 ## Reproduce the local checks
 

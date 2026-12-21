@@ -42,12 +42,30 @@ universal rewrite or a performance benchmark.
 
 ## Try the skill
 
-From a checkout of this repository, ask your coding agent:
+To try the example without installing, open this repository in your agent
+and ask it to review the sample file.
 
-> Read `skills/trim-instructions/SKILL.md`. Audit the instruction files in my
-> selected repository. Show the findings and proposed diff. Do not apply it yet.
+> Read `skills/trim-instructions/SKILL.md`. Audit only
+> `examples/trim-instructions/before/AGENTS.md`. Show your findings and a
+> proposed diff. Do not edit any files.
 
-For a project installation, copy the **whole** `trim-instructions` directory
+### Install in your project
+
+From the project you want to audit, run the
+[skills CLI](https://github.com/vercel-labs/skills#quick-start) and choose
+your agent and project scope. Use the full folder URL because a scan of the
+repository root can stop at the separate `coding-agent-guidelines` skill.
+
+```sh
+npx skills add https://github.com/ashishkaloge/coding-agent-guidelines/tree/main/skills/trim-instructions
+```
+
+The CLI collects [installation telemetry](https://github.com/vercel-labs/skills#telemetry)
+by default. You can set `DISABLE_TELEMETRY=1` or copy the files manually.
+
+### Copy manually
+
+If you prefer to skip npm, copy the **whole** `trim-instructions` directory
 into your target repository's skill directory. Keep the references and helper
 with it. These commands run from the root of a checkout of this repository;
 replace the example target with your repository path. They refuse to
@@ -60,8 +78,6 @@ target=/path/to/your/repository/.agents/skills
 test ! -e "$target/trim-instructions" && mkdir -p "$target" && cp -R skills/trim-instructions "$target/trim-instructions"
 ```
 
-Then ask: `$trim-instructions audit this repository and propose a diff.`
-
 **Claude Code**
 
 ```sh
@@ -69,7 +85,12 @@ target=/path/to/your/repository/.claude/skills
 test ! -e "$target/trim-instructions" && mkdir -p "$target" && cp -R skills/trim-instructions "$target/trim-instructions"
 ```
 
-Then ask: `/trim-instructions audit this repository and propose a diff.`
+### Ask for a review
+
+Use the command for your agent and name the file you want to review.
+
+- Codex `$trim-instructions audit AGENTS.md and show the diff without editing.`
+- Claude Code `/trim-instructions audit CLAUDE.md and show the diff without editing.`
 
 The paths are checked against official documentation. File-copy and package
 checks are distinct from live host discovery and invocation. See the

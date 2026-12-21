@@ -10,6 +10,10 @@ Claude Code, Codex, Cursor (now Grok Build), and other coding agents behave
 like careful senior engineers: understand first, change less, verify, and ask
 before irreversible actions.
 
+Already have an `AGENTS.md` or `CLAUDE.md`? Use
+[trim-instructions](#trim-existing-instruction-files) to find repeated or
+outdated rules and review a proposed diff before anything changes.
+
 ## Tested Against No Rules File
 
 The same three requests went to Claude Code and Codex, with and without the
@@ -197,18 +201,24 @@ change, and assumptions and risks are listed.
 
 ## Trim Existing Instruction Files
 
-[trim-instructions](skills/trim-instructions/SKILL.md) is a separate skill for
-reviewing the `AGENTS.md`, `CLAUDE.md`, Cursor rules, and other instruction
-files you already have. It tells your agent to propose a sourced report and
-diff first, keep approval, security, and other constraints word for word, and
-ask for approval before any edit. An offline helper measures the selected files.
+[trim-instructions](skills/trim-instructions/SKILL.md) audits `AGENTS.md`,
+`CLAUDE.md`, Cursor rules and other instruction files. It asks your agent to
+explain each proposed change, preserve approval and security rules word for
+word where they apply, and wait for your approval before editing.
 
-To try it, open your agent in a checkout of this repository and ask it to read
-`skills/trim-instructions/SKILL.md` and audit your repository without applying
-changes. The Claude Code plugin does not include it. The
-[instruction guide](docs/instruction-guide.md) has install steps and patterns;
-see the [synthetic example](examples/trim-instructions/report.md) and the
-[evidence record](docs/trim-instructions/evidence.md) for what has been tested.
+The Claude Code plugin installs the core guidelines only. To install the
+audit skill separately, run this in your project and select your agent.
+
+```sh
+npx skills add https://github.com/ashishkaloge/coding-agent-guidelines/tree/main/skills/trim-instructions
+```
+
+In Codex, try `$trim-instructions audit AGENTS.md and show the diff without editing.`
+In Claude Code, try `/trim-instructions audit CLAUDE.md and show the diff without editing.`
+
+[Try without installing](docs/instruction-guide.md#try-the-skill) ·
+[Example report](examples/trim-instructions/report.md) ·
+[What we tested](docs/trim-instructions/evidence.md)
 
 ## Repository Layout
 

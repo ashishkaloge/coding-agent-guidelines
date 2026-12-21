@@ -3,6 +3,10 @@
 This project supports direct project memory, Claude Code skills and plugins,
 Codex skills, and Cursor project rules.
 
+To review an existing `AGENTS.md` or `CLAUDE.md`, use the separate
+[trim-instructions skill](instruction-guide.md#try-the-skill). The plugin
+and the root `SKILL.md` below provide the core coding guidelines.
+
 ## Claude Code: project-level `CLAUDE.md`
 
 Use this for most repositories. Review the source before copying. If a
