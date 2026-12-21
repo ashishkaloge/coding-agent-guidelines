@@ -1,6 +1,6 @@
 ---
 name: trim-instructions
-description: Audit and simplify coding-agent instruction files when asked to reduce duplication, outdated prompting, or unnecessary context in AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions, GEMINI.md, or skill descriptions. Produce a sourced report and proposed diff before editing.
+description: Audit AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions, GEMINI.md or skill descriptions when asked to shorten instructions, find duplicate or outdated rules, or reduce unnecessary context. Propose a diff with sources, preserve protected rules verbatim and wait for approval before editing.
 license: MIT
 ---
 
